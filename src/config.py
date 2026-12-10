@@ -1,13 +1,22 @@
 from pathlib import Path
 from pydantic_settings import BaseSettings , SettingsConfigDict 
+from dotenv import load_dotenv
+load_dotenv('.env',encoding='utf-8')
+import os
+
 
 class Configuration(BaseSettings):
 
     model_config = SettingsConfigDict(env_file='.env',env_file_encoding='utf-8',protected_namespaces=('settings_',))
 
 #------------databaseConfig-------------- 
- 
-    DATABASE_URL : str = 'postgresql+psycopg2://postgres:123456789@postgres:5432/postgres'
+    POSTGRES_USER : str = os.getenv("POSTGRES_USER")
+    POSTGRES_HOST : str = os.getenv("POSTGRES_HOST")
+    POSTGRES_PASSWORD : str = os.getenv("POSTGRES_PASSWORD")
+    POSTGRES_PORT : str = os.getenv("POSTGRES_PORT")
+    POSTGRES_DB : str = os.getenv("POSTGRES_DB")
+
+    DATABASE_URL : str = 'postgresql+psycopg2://{POSTGRES_USER}:{POSTGRSS_PASSWORD}@{POSTGRES_HOST}:{POSTGRES_PORT}/{POSTGRES_DB}'
 
 #--------------MLflowConfig--------------
 
