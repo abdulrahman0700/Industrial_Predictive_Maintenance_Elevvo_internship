@@ -10,6 +10,7 @@ class Configuration(BaseSettings):
     model_config = SettingsConfigDict(env_file='.env',env_file_encoding='utf-8',protected_namespaces=('settings_',))
 
 #------------databaseConfig-------------- 
+
     POSTGRES_USER : str = os.getenv("POSTGRES_USER")
     POSTGRES_HOST : str = os.getenv("POSTGRES_HOST")
     POSTGRES_PASSWORD : str = os.getenv("POSTGRES_PASSWORD")
